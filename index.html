@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="lv" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0C">
+<title>rast × AJNS — piedāvājums</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A0A0C'/><circle cx='23' cy='10' r='3' fill='%23FF4A2E'/><text x='6' y='24' font-family='sans-serif' font-size='18' font-weight='700' fill='%23F4F0E9'>r</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0C; --bg-2:#0E0E11; --surface:#131318; --surface-2:#17171D;
+  --ink:#F4F0E9; --ink-dim:#A7A2AE; --ink-faint:#6E6A77;
+  --accent:#FF4A2E; --accent-soft:#FF6A4D; --accent-deep:#C9341C;
+  --ink-rgb:244,240,233; --accent-rgb:255,74,46;
+  --line:rgba(var(--ink-rgb),0.10); --line-2:rgba(var(--ink-rgb),0.18);
+  --container:900px; --gutter:clamp(20px,5vw,48px); --radius:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+body{background:var(--bg); color:var(--ink);
+  font-family:Inter,system-ui,sans-serif; font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden}
+::selection{background:var(--accent); color:#fff}
+.wrap{max-width:var(--container); margin:0 auto; padding:0 var(--gutter)}
+.mono{font-family:'Space Mono',monospace}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif; letter-spacing:-0.03em; line-height:1.05}
+
+.grain{position:fixed; inset:0; pointer-events:none; z-index:99; opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+header{position:relative; padding:clamp(56px,14vw,110px) 0 clamp(36px,8vw,56px); overflow:hidden}
+header::before{content:""; position:absolute; top:-30%; left:50%; transform:translateX(-50%);
+  width:min(700px,120vw); aspect-ratio:1;
+  background:radial-gradient(circle, rgba(var(--accent-rgb),.22), transparent 62%);
+  filter:blur(40px); pointer-events:none}
+.eyebrow{position:relative; display:inline-flex; align-items:center; gap:9px;
+  font-family:'Space Mono',monospace; font-size:clamp(11px,1vw,13px);
+  text-transform:uppercase; letter-spacing:.14em; color:var(--ink-dim); margin-bottom:22px}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{position:relative; font-size:clamp(33px,8.4vw,72px); font-weight:700; letter-spacing:-0.035em; line-height:.96}
+h1 .hl{color:var(--accent)}
+.lead{position:relative; margin-top:22px; max-width:54ch; font-size:clamp(16px,1.4vw,20px); color:var(--ink-dim)}
+
+section{padding:clamp(40px,9vw,72px) 0; border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,5.4vw,44px); font-weight:600; letter-spacing:-0.02em}
+.sec-lead{margin-top:16px; color:var(--ink-dim); max-width:58ch}
+
+/* moduļu saraksts */
+.mods{list-style:none; margin-top:30px}
+.mods li{position:relative; padding:20px 0 20px 40px; border-top:1px solid var(--line)}
+.mods li .n{position:absolute; left:0; top:20px; font-family:'Space Mono',monospace;
+  font-size:13px; color:var(--accent)}
+.mods li h3{font-size:19px; font-weight:600; letter-spacing:-0.01em}
+.mods li p{margin-top:6px; font-size:15px; color:var(--ink-dim)}
+
+/* tirgus kartes */
+.cards{display:grid; gap:14px; margin-top:30px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative; overflow:hidden; padding:22px;
+  background:linear-gradient(150deg,#16161C,#0E0E12 72%);
+  border:1px solid var(--line); border-radius:var(--radius)}
+.card::before{content:""; position:absolute; top:-50px; right:-50px; width:160px; height:160px;
+  background:radial-gradient(circle, rgba(var(--accent-rgb),.08), transparent 70%); pointer-events:none}
+.card h3{font-size:18px; font-weight:600}
+.card p{margin-top:7px; font-size:14px; color:var(--ink-dim)}
+.card .price{display:block; margin-top:13px; font-family:'Space Mono',monospace;
+  font-size:clamp(18px,4.2vw,23px); font-weight:700; color:var(--ink-faint); letter-spacing:-0.02em}
+
+/* piedāvājuma bloks */
+.offer{position:relative; overflow:hidden; margin-top:32px; padding:clamp(28px,7vw,46px);
+  background:linear-gradient(150deg,#1A1015,#0E0E12 72%);
+  border:1px solid rgba(var(--accent-rgb),.4); border-radius:var(--radius); text-align:center}
+.offer::before{content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb),.18), transparent 65%); pointer-events:none}
+.offer .lbl{position:relative; font-family:'Space Mono',monospace; font-size:12px;
+  text-transform:uppercase; letter-spacing:.12em; color:var(--ink-dim)}
+.offer .big{position:relative; display:block; margin:12px 0 6px;
+  font-family:'Bricolage Grotesque',sans-serif; font-weight:700;
+  font-size:clamp(52px,16vw,110px); line-height:1; letter-spacing:-0.04em; color:var(--accent)}
+.offer .strike{position:relative; color:var(--ink-faint); text-decoration:line-through;
+  font-family:'Space Mono',monospace; font-size:15px}
+.offer .sub{position:relative; margin-top:14px; color:var(--ink-dim); font-size:15px; max-width:46ch; margin-left:auto; margin-right:auto}
+.offer .sub b{color:var(--ink)}
+
+/* iekļauts saraksts */
+ul.check{list-style:none; margin-top:26px}
+ul.check li{position:relative; padding:14px 0 14px 28px; border-top:1px solid var(--line); color:var(--ink-dim)}
+ul.check li::before{content:"→"; position:absolute; left:0; top:14px; color:var(--accent)}
+ul.check li b{color:var(--ink); font-weight:600}
+
+/* soļi */
+.steps{counter-reset:s; list-style:none; margin-top:26px}
+.steps li{position:relative; padding:14px 0 14px 44px; border-top:1px solid var(--line); color:var(--ink-dim)}
+.steps li::before{counter-increment:s; content:counter(s);
+  position:absolute; left:0; top:13px; width:26px; height:26px; border-radius:50%;
+  display:grid; place-items:center; font-family:'Space Mono',monospace; font-size:13px;
+  color:var(--accent); border:1px solid rgba(var(--accent-rgb),.5)}
+.steps li b{color:var(--ink); font-weight:600}
+
+.cta{margin-top:32px; text-align:center}
+.btn{display:inline-block; background:var(--accent); color:#160a08;
+  font-weight:600; font-size:16px; text-decoration:none;
+  padding:16px 32px; border-radius:100px; transition:transform .25s, box-shadow .25s}
+.btn:hover{transform:translateY(-3px); box-shadow:0 12px 30px rgba(var(--accent-rgb),.35)}
+.cta .note{margin-top:14px; font-family:'Space Mono',monospace; font-size:13px; color:var(--ink-faint)}
+
+footer{padding:40px 0 60px; border-top:1px solid var(--line);
+  font-family:'Space Mono',monospace; font-size:12px; color:var(--ink-faint)}
+.logo{color:var(--ink); font-weight:700}
+.logo .dot{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>rast × AJNS</span>
+    <h1>Ko tu īsti<br>pasūti un <span class="hl">ko tas maksā.</span></h1>
+    <p class="lead">Īss un godīgs pārskats: ko mēs kopā uzbūvēsim, cik tāds darbs maksā tirgū un kāpēc tev es piedāvāju daudz mazāk.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Ko mēs uzbūvēsim</h2>
+    <p class="sec-lead">Tā nav viena mājaslapa. Tās ir vairākas sistēmas, kas strādā kopā. Lūk, katra daļa vienkāršā valodā.</p>
+    <ol class="mods">
+      <li><span class="n">01</span><h3>Dizains</h3><p>Izskats un noskaņa, kas ir tikai jūsu. Bez veidnēm. Vispirms telefonam, tad datoram.</p></li>
+      <li><span class="n">02</span><h3>Datubāze</h3><p>Vieta, kur glabājas viss: pasākumi, pieteikumi, pasūtījumi, cilvēki. Pamats, uz kura stāv pārējais.</p></li>
+      <li><span class="n">03</span><h3>Publiskā lapa</h3><p>Tas, ko redz apmeklētājs. Informācija, pasākumi, pieteikšanās.</p></li>
+      <li><span class="n">04</span><h3>Veikala sistēma</h3><p>Preču vai biļešu katalogs, grozs un pasūtījumi. Cilvēks var nopirkt uzreiz lapā.</p></li>
+      <li><span class="n">05</span><h3>Pieteikumu sistēma</h3><p>Cilvēks piesakās pasākumam, jūs redzat visus pieteikumus vienuviet.</p></li>
+      <li><span class="n">06</span><h3>Maksājumi un e-pasti</h3><p>Droša samaksa lapā un automātiski apstiprinājuma e-pasti. Neko nevajag sūtīt ar roku.</p></li>
+      <li><span class="n">07</span><h3>QR koda funkcija</h3><p>Katrs, kas piesakās, saņem savu QR kodu. Pasākumā vadītāji to noskenē caur admin paneli un uzreiz redz, kurš ieradies.</p></li>
+      <li><span class="n">08</span><h3>Admin panelis</h3><p>Jūsu vadības centrs. No šejienes pārvaldāt pasākumus, pieteikumus, pasūtījumus un skenējat QR kodus. Bez programmēšanas.</p></li>
+      <li><span class="n">09</span><h3>Serveris un palaišana</h3><p>Visu uzstādu uz servera, lai lapa strādā internetā droši un ātri.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cik tas maksā tirgū</h2>
+    <p class="sec-lead">Lai tu saproti mērogu, lūk, cik par tādu pašu darbu prasa citi. Skaitļi ir par izstrādi, ne mājaslapu no veidnes.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Frīlanseris iesācējs</h3>
+        <p>Lēti, bet bieži nepabeidz vai pazūd pēc palaišanas. Bez atbalsta vēlāk.</p>
+        <span class="price">2 000–4 000 €</span>
+      </div>
+      <div class="card">
+        <h3>Pieredzējis frīlanseris</h3>
+        <p>Reālākā cena tādam projektam. Viens cilvēks, kas atbild par visu.</p>
+        <span class="price">6 000–12 000 €</span>
+      </div>
+      <div class="card">
+        <h3>Vidēja aģentūra</h3>
+        <p>Komanda ar projektu vadītāju un testētāju. Tāpēc arī dārgāk.</p>
+        <span class="price">18 000–35 000 €</span>
+      </div>
+      <div class="card">
+        <h3>Rietumeiropā</h3>
+        <p>Tas pats darbs ārpus Latvijas maksā vēl vairāk.</p>
+        <span class="price">40 000–90 000 €</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Mans piedāvājums</h2>
+    <div class="offer">
+      <span class="lbl">Visa izstrāde</span>
+      <span class="big">2 000 €</span>
+      <span class="strike">reālā tirgus cena 6 000–12 000 €</span>
+      <p class="sub">Jūs esat pazīstami, tāpēc lieku cenu, kas sedz manu darbu, ne tirgus likmi. <b>Nopietns projekts, draudzīga cena.</b></p>
+    </div>
+    <ul class="check">
+      <li><b>Viss iepriekš minētais</b> vienā cenā: dizains, visas sistēmas, maksājumi, QR funkcija un palaišana.</li>
+      <li><b>Lapa pieder jums.</b> Ne platformai, ne man. Nekādu ikmēneša komisiju par katru pārdošanu.</li>
+      <li><b>Serveris un uzturēšana</b> ir neliela ikmēneša maksa atsevišķi (atjauninājumi, drošība, rezerves kopijas). Par to vienosimies atsevišķi, pirmais mēnesis iekļauts.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kā tas notiek</h2>
+    <ol class="steps">
+      <li><b>Saruna.</b> Izrunājam, cik pasākumu tipu, kādi maksājumi un ko tieši vajag. Fiksējam apjomu, lai nav pārsteigumu.</li>
+      <li><b>Vienošanās.</b> Vienkāršs līgums, kas pasargā abus. Maksājumu sadalām daļās, ne visu uzreiz.</li>
+      <li><b>Būve.</b> Es būvēju un rādu progresu. Tu redzi, kā aug.</li>
+      <li><b>Palaišana.</b> Uzstādu uz servera, pārbaudām kopā, un sistēma ir dzīva.</li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/37128744598">Runāsim — WhatsApp</a>
+      <p class="note">vai zvani +371 28 744 598 · hello@raststudio.lv</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">rast<span class="dot">.</span></span> &nbsp; atrast un radīt · raststudio.lv
+  </div>
+</footer>
+</body>
+</html>
